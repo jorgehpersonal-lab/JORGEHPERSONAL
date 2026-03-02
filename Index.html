@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seu Plano Personalizado | Jorge H Personal</title><!-- META PARA COMPARTILHAMENTO (Instagram / WhatsApp) --><meta property="og:title" content="Plano Personalizado em 60 segundos" />
+<meta property="og:description" content="Descubra seu plano ideal de treino e emagrecimento." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://via.placeholder.com/600x600" /><style>
+body{font-family:Arial,Helvetica,sans-serif;background:#0D0D0D;color:#F5F5F5;margin:0;padding:0}
+.container{padding:24px;max-width:520px;margin:auto}
+h1{font-size:26px;margin-bottom:10px}
+p{color:#ccc}
+.options{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+.option{padding:14px;border:1px solid #333;border-radius:12px;background:#1E1E1E;color:#fff;cursor:pointer;transition:.2s}
+.option:hover{border-color:#E8192C}
+.option.selected{border-color:#E8192C;background:#2a1114}
+.btn{width:100%;padding:16px;background:#E8192C;border:none;border-radius:12px;color:#fff;font-weight:bold;cursor:pointer;font-size:16px}
+.btn:disabled{background:#444}
+.summary-card{background:#1E1E1E;border:1px solid #333;border-radius:16px;padding:20px;margin-top:20px}
+.whatsapp-btn{display:block;margin-top:20px;padding:16px;background:#25D366;color:#fff;text-align:center;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:16px 18px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,.4);z-index:999}
+.progress{height:6px;background:#222;border-radius:10px;margin:20px 0;overflow:hidden}
+.progress-bar{height:100%;width:0%;background:#E8192C;transition:.4s}
+.loading{display:none;text-align:center;padding:40px}
+</style></head>
+<body><div class="container"><h1>🔥 Monte seu plano personalizado</h1>
+<p>Leva menos de 60 segundos</p><div class="progress"><div class="progress-bar" id="progress"></div></div><div id="quiz">
+  <h2>Qual é sua prioridade agora?</h2>
+  <div class="options">
+    <div class="option" onclick="selectOption(this,'Emagrecimento')">🔥 Emagrecimento</div>
+    <div class="option" onclick="selectOption(this,'Hipertrofia')">💪 Hipertrofia</div>
+    <div class="option" onclick="selectOption(this,'Condicionamento')">🏃 Condicionamento</div>
+  </div>
+  <button class="btn" id="nextBtn" disabled onclick="showResult()">Ver meu plano</button>
+</div><div class="loading" id="loading">
+  <h2>🔄 Analisando seu perfil...</h2>
+  <p>Aguarde um instante</p>
+</div><div id="result" style="display:none">
+  <div class="summary-card">
+    <h2>✅ Seu plano está pronto</h2>
+    <p id="resultText"></p><a class="whatsapp-btn" 
+   href="https://wa.me/5585000000000?text=Olá%20Jorge,%20quero%20meu%20plano%20personalizado">
+   📲 Receber no WhatsApp
+</a>
+
+  </div>
+</div></div><!-- BOTÃO FLUTUANTE WHATSAPP --><a class="whatsapp-float" 
+href="https://wa.me/5585000000000?text=Olá%20Jorge,%20vim%20pela%20página"> WhatsApp </a>
+
+<script>
+let answer = '';
+
+function selectOption(el,value){
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  answer = value;
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('progress').style.width = '60%';
+}
+
+function showResult(){
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('loading').style.display='block';
+  document.getElementById('progress').style.width = '90%';
+
+  setTimeout(()=>{
+    document.getElementById('loading').style.display='none';
+    document.getElementById('result').style.display='block';
+    document.getElementById('progress').style.width = '100%';
+
+    document.getElementById('resultText').innerHTML =
+      'Baseado na sua resposta, seu foco ideal é <b>'+answer+'</b>. Clique abaixo para receber seu plano completo comigo.';
+  },1500);
+}
+</script></body>
+</html>
